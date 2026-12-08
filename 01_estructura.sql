@@ -15,8 +15,7 @@ CREATE TABLE Barberos (
     nombre VARCHAR(100) NOT NULL,
     fecha_ingreso DATE NOT NULL,
     porcentaje_comision DECIMAL(5,2) NOT NULL,
-    CONSTRAINT chk_barberos_comision
-        CHECK (porcentaje_comision BETWEEN 0 AND 60)
+    CHECK (porcentaje_comision BETWEEN 0 AND 60)
 );
 
 CREATE TABLE Servicios (
@@ -40,10 +39,8 @@ CREATE TABLE Citas (
     id_barbero INT NOT NULL,
     fecha_hora DATETIME NOT NULL,
     estado ENUM('agendada', 'atendida', 'cancelada', 'no asistió') NOT NULL,
-    CONSTRAINT fk_citas_cliente
-        FOREIGN KEY (id_cliente) REFERENCES Clientes(id_cliente),
-    CONSTRAINT fk_citas_barbero
-        FOREIGN KEY (id_barbero) REFERENCES Barberos(id_barbero)
+    FOREIGN KEY (id_cliente) REFERENCES Clientes(id_cliente),
+    FOREIGN KEY (id_barbero) REFERENCES Barberos(id_barbero)
 );
 
 CREATE TABLE CitaServicio (
@@ -51,11 +48,9 @@ CREATE TABLE CitaServicio (
     id_cita INT NOT NULL,
     id_servicio INT NOT NULL,
     precio_cobrado DECIMAL(10,2) NOT NULL,
-    CONSTRAINT fk_citaservicio_cita
-        FOREIGN KEY (id_cita) REFERENCES Citas(id_cita),
-    CONSTRAINT fk_citaservicio_servicio
-        FOREIGN KEY (id_servicio) REFERENCES Servicios(id_servicio),
-    CONSTRAINT uq_citaservicio UNIQUE (id_cita, id_servicio)
+    FOREIGN KEY (id_cita) REFERENCES Citas(id_cita),
+    FOREIGN KEY (id_servicio) REFERENCES Servicios(id_servicio),
+    UNIQUE (id_cita, id_servicio)
 );
 
 CREATE TABLE VentaProducto (
@@ -65,8 +60,6 @@ CREATE TABLE VentaProducto (
     fecha_venta DATETIME NOT NULL,
     cantidad INT UNSIGNED NOT NULL,
     precio_cobrado DECIMAL(10,2) NOT NULL,
-    CONSTRAINT fk_ventaproducto_producto
-        FOREIGN KEY (id_producto) REFERENCES Productos(id_producto),
-    CONSTRAINT fk_ventaproducto_cita
-        FOREIGN KEY (id_cita) REFERENCES Citas(id_cita)
+    FOREIGN KEY (id_producto) REFERENCES Productos(id_producto),
+    FOREIGN KEY (id_cita) REFERENCES Citas(id_cita)
 );

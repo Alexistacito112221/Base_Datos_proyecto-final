@@ -14,7 +14,7 @@ INNER JOIN CitaServicio AS cs ON cs.id_cita = c.id_cita
 INNER JOIN Servicios AS s ON s.id_servicio = cs.id_servicio
 WHERE c.estado = 'atendida'
   AND c.fecha_hora >= NOW() - INTERVAL 7 DAY
-  AND c.fecha_hora < CURDATE() + INTERVAL 1 DAY
+  AND c.fecha_hora <= NOW()
 ORDER BY c.fecha_hora DESC, c.id_cita;
 
 -- R2: Todos los clientes con la fecha de su última cita atendida; los que nunca han venido muestran “Sin visitas”.
